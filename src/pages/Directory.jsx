@@ -3,7 +3,7 @@ import axios from 'axios';
 import Sidebar from '../components/Sidebar';
 import TopNavbar from '../components/TopNavbar';
 import { useAuth } from '../context/AuthContext';
-import { Search, MapPin, Building, Filter, UserPlus, X, MessageSquare } from 'lucide-react';
+import { Search, MapPin, Building, Filter, UserPlus, X, MessageSquare, Users } from 'lucide-react';
 import ConnectionCount from '../components/ConnectionCount';
 import ConnectionRequestButton from '../components/ConnectionRequestButton';
 import { useNavigate } from 'react-router-dom';
@@ -64,7 +64,8 @@ const Directory = () => {
       let url = `${import.meta.env.VITE_API_URL}/api/profiles`;
       if (roleFilter) url += `?role=${roleFilter}`;
       
-      const { data } = await axios.get(url);
+      const config = { headers: { Authorization: `Bearer ${user.token}` } };
+      const { data } = await axios.get(url, config);
       setProfiles(data);
     } catch (error) {
       console.error('Failed to fetch directory', error);

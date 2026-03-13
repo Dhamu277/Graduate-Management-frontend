@@ -17,7 +17,8 @@ const Community = () => {
 
   const fetchPosts = async () => {
     try {
-      const { data } = await axios.get(`${import.meta.env.VITE_API_URL}/api/posts`);
+      const config = { headers: { Authorization: `Bearer ${user.token}` } };
+      const { data } = await axios.get(`${import.meta.env.VITE_API_URL}/api/posts`, config);
       setPosts(data);
     } catch (error) {
       console.error(error);
@@ -30,7 +31,8 @@ const Community = () => {
     e.preventDefault();
     if (!newPost.trim()) return;
     try {
-      await axios.post(`${import.meta.env.VITE_API_URL}/api/posts`, { text: newPost, type: 'General update' });
+      const config = { headers: { Authorization: `Bearer ${user.token}` } };
+      await axios.post(`${import.meta.env.VITE_API_URL}/api/posts`, { text: newPost, type: 'General update' }, config);
       setNewPost('');
       fetchPosts();
     } catch (error) {
@@ -40,7 +42,8 @@ const Community = () => {
 
   const handleLike = async (id) => {
     try {
-      await axios.put(`${import.meta.env.VITE_API_URL}/api/posts/${id}/like`);
+      const config = { headers: { Authorization: `Bearer ${user.token}` } };
+      await axios.put(`${import.meta.env.VITE_API_URL}/api/posts/${id}/like`, {}, config);
       fetchPosts();
     } catch (error) {
       console.error(error);

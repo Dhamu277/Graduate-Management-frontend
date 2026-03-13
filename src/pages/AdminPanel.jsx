@@ -32,9 +32,10 @@ const AdminPanel = () => {
 
   const fetchAdminData = async () => {
     try {
+      const config = { headers: { Authorization: `Bearer ${user.token}` } };
       const [usersRes, annRes] = await Promise.all([
-        axios.get(`${import.meta.env.VITE_API_URL || 'http://localhost:5000'}/api/admin/users`),
-        axios.get(`${import.meta.env.VITE_API_URL || 'http://localhost:5000'}/api/admin/announcements`)
+        axios.get(`${import.meta.env.VITE_API_URL || 'http://localhost:5000'}/api/admin/users`, config),
+        axios.get(`${import.meta.env.VITE_API_URL || 'http://localhost:5000'}/api/admin/announcements`, config)
       ]);
       setUsers(usersRes.data);
       setAnnouncements(annRes.data);
@@ -48,7 +49,8 @@ const AdminPanel = () => {
   const createAnnouncement = async (e) => {
     e.preventDefault();
     try {
-      await axios.post(`${import.meta.env.VITE_API_URL || 'http://localhost:5000'}/api/admin/announcements`, annData);
+      const config = { headers: { Authorization: `Bearer ${user.token}` } };
+      await axios.post(`${import.meta.env.VITE_API_URL || 'http://localhost:5000'}/api/admin/announcements`, annData, config);
       setAnnData({ title: '', description: '', priority: 'Normal', isPinned: false });
       fetchAdminData();
       alert("Announcement created!");
@@ -82,9 +84,10 @@ const AdminPanel = () => {
     e.preventDefault();
     try {
       const apiUrl = import.meta.env.VITE_API_URL || 'http://localhost:5000';
+      const config = { headers: { Authorization: `Bearer ${user.token}` } };
       if (editingUser) {
         // Update user
-        await axios.put(`${apiUrl}/api/admin/users/${editingUser._id}`, userFormData);
+        await axios.put(`${apiUrl}/api/admin/users/${editingUser._id}`, userFormData, config);
         alert("User updated successfully!");
       } else {
         // Create user
@@ -92,7 +95,7 @@ const AdminPanel = () => {
           alert("Password is required for new users");
           return;
         }
-        await axios.post(`${apiUrl}/api/admin/users`, userFormData);
+        await axios.post(`${apiUrl}/api/admin/users`, userFormData, config);
         alert("User created successfully!");
       }
       setIsModalOpen(false);
