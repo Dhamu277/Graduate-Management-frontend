@@ -1,8 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import axios from 'axios';
 import { useAuth } from '../context/AuthContext';
-import Sidebar from '../components/Sidebar';
-import TopNavbar from '../components/TopNavbar';
+import Layout from '../components/Layout';
 import { Briefcase, MapPin, IndianRupee, Clock, Plus, Building2, Send, X, ExternalLink, Trash2 } from 'lucide-react';
 
 const Jobs = () => {
@@ -68,12 +67,7 @@ const Jobs = () => {
   };
 
   return (
-    <div className="flex min-h-screen bg-gray-50 font-sans text-gray-900">
-      <Sidebar />
-      <div className="flex-1 ml-64 flex flex-col h-screen">
-        <TopNavbar />
-        
-        <main className="flex-1 p-8 overflow-y-auto">
+    <Layout>
           <div className="flex justify-between items-end border-b border-gray-200 pb-4 mb-6">
             <div>
               <h1 className="text-3xl font-bold text-gray-900">Job Portal</h1>
@@ -167,8 +161,7 @@ const Jobs = () => {
             </div>
           )}
 
-        </main>
-      </div>
+
 
       {/* Create Job Modal */}
       {showCreateModal && (
@@ -243,7 +236,7 @@ const Jobs = () => {
           </div>
         </div>
       )}
-    </div>
+    </Layout>
   );
 };
 

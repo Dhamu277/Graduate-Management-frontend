@@ -1,10 +1,10 @@
 import React from 'react';
 import { useAuth } from '../context/AuthContext';
-import { Bell, Search, MessageSquare } from 'lucide-react';
+import { Bell, Search, MessageSquare, Menu } from 'lucide-react';
 import axios from 'axios';
 import { io } from 'socket.io-client';
 
-const TopNavbar = () => {
+const TopNavbar = ({ toggleSidebar }) => {
   const { user } = useAuth();
   const [unreadCount, setUnreadCount] = React.useState(0);
   const socket = React.useRef(null);
@@ -37,9 +37,15 @@ const TopNavbar = () => {
   }, [user]);
 
   return (
-    <div className="h-16 bg-white border-b border-gray-200 flex items-center justify-between px-8 sticky top-0 z-10 w-full">
+    <div className="h-16 bg-white border-b border-gray-200 flex items-center justify-between px-4 md:px-8 sticky top-0 z-10 w-full shrink-0">
       
-      <div className="flex items-center gap-4 flex-1">
+      <div className="flex items-center gap-2 md:gap-4 flex-1">
+        <button 
+          onClick={toggleSidebar}
+          className="p-2 -ml-2 text-gray-500 hover:bg-gray-100 rounded-lg md:hidden"
+        >
+          <Menu size={24} />
+        </button>
         <div className="relative w-full max-w-md hidden md:block">
           <input 
             type="text" 
@@ -67,8 +73,8 @@ const TopNavbar = () => {
           )}
         </button>
         
-        <div className="flex items-center gap-3 ml-4 pl-4 border-l border-gray-200">
-          <div className="w-9 h-9 bg-blue-100 text-blue-600 rounded-full flex items-center justify-center font-bold text-sm">
+        <div className="flex items-center gap-2 md:gap-3 ml-2 md:ml-4 pl-2 md:pl-4 border-l border-gray-200">
+          <div className="w-8 h-8 md:w-9 md:h-9 bg-blue-100 text-blue-600 rounded-full flex items-center justify-center font-bold text-sm">
             {user?.name?.charAt(0) || 'U'}
           </div>
           <div className="hidden md:block">

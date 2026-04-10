@@ -1,7 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import axios from 'axios';
-import Sidebar from '../components/Sidebar';
-import TopNavbar from '../components/TopNavbar';
+import Layout from '../components/Layout';
 import { useAuth } from '../context/AuthContext';
 import { Search, MapPin, Building, Filter, UserPlus, X, MessageSquare, Users } from 'lucide-react';
 import ConnectionCount from '../components/ConnectionCount';
@@ -99,12 +98,7 @@ const Directory = () => {
   };
 
   return (
-    <div className="flex min-h-screen bg-gray-50 font-sans text-gray-900">
-      <Sidebar />
-      <div className="flex-1 ml-64 flex flex-col h-screen">
-        <TopNavbar />
-        
-        <main className="flex-1 p-8 overflow-y-auto">
+    <Layout>
           <div className="mb-8 flex flex-col md:flex-row md:items-end justify-between gap-4">
             <div>
               <h1 className="text-3xl font-bold text-gray-900 mb-2">Alumni Directory</h1>
@@ -217,8 +211,7 @@ const Directory = () => {
             </div>
           )}
 
-        </main>
-      </div>
+
 
       {/* Direct Mentorship Request Modal */}
       {showRequestModal && selectedMentor && (
@@ -256,7 +249,7 @@ const Directory = () => {
           </div>
         </div>
       )}
-    </div>
+    </Layout>
   );
 };
 

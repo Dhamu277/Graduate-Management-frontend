@@ -1,8 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import axios from 'axios';
 import { useAuth } from '../context/AuthContext';
-import Sidebar from '../components/Sidebar';
-import TopNavbar from '../components/TopNavbar';
+import Layout from '../components/Layout';
 import { Calendar as CalendarIcon, MapPin, Clock, Users, Plus, X } from 'lucide-react';
 
 const Events = () => {
@@ -91,12 +90,7 @@ const Events = () => {
   };
 
   return (
-    <div className="flex min-h-screen bg-gray-50 font-sans text-gray-900">
-      <Sidebar />
-      <div className="flex-1 ml-64 flex flex-col h-screen">
-        <TopNavbar />
-        
-        <main className="flex-1 p-8 overflow-y-auto">
+    <Layout>
           <div className="flex justify-between items-end border-b border-gray-200 pb-4 mb-6">
             <div>
               <h1 className="text-3xl font-bold text-gray-900">Alumni Events</h1>
@@ -179,8 +173,7 @@ const Events = () => {
               )}
             </div>
           )}
-        </main>
-      </div>
+
 
       {/* Create Event Modal */}
       {showCreateModal && (
@@ -319,7 +312,7 @@ const Events = () => {
           </div>
         </div>
       )}
-    </div>
+    </Layout>
   );
 };
 

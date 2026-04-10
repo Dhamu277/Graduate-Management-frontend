@@ -3,8 +3,7 @@ import axios from 'axios';
 import { io } from 'socket.io-client';
 import { useAuth } from '../context/AuthContext';
 import { useLocation, useNavigate } from 'react-router-dom';
-import Sidebar from '../components/Sidebar';
-import TopNavbar from '../components/TopNavbar';
+import Layout from '../components/Layout';
 import ChatWindow from '../components/ChatWindow';
 
 const ChatPage = () => {
@@ -94,12 +93,8 @@ const ChatPage = () => {
   };
 
   return (
-    <div className="flex h-screen bg-gray-50 overflow-hidden">
-      <Sidebar />
-      <div className="flex-1 flex flex-col min-w-0">
-        <TopNavbar title="Networking Messenger" />
-        
-        <div className="flex-1 flex overflow-hidden">
+    <Layout noPadding={true}>
+      <div className="flex-1 flex overflow-hidden h-full">
           {/* Conversation List */}
           <div className="w-full md:w-80 lg:w-96 bg-white border-r border-gray-200 flex flex-col h-full">
             <div className="p-4 border-b border-gray-100">
@@ -193,9 +188,8 @@ const ChatPage = () => {
               </div>
             )}
           </div>
-        </div>
       </div>
-    </div>
+    </Layout>
   );
 };
 

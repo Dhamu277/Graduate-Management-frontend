@@ -1,8 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import axios from 'axios';
 import { useAuth } from '../context/AuthContext';
-import Sidebar from '../components/Sidebar';
-import TopNavbar from '../components/TopNavbar';
+import Layout from '../components/Layout';
 import { Megaphone, Users, Trash2, Edit, Plus, X } from 'lucide-react';
 
 const AdminPanel = () => {
@@ -59,6 +58,18 @@ const AdminPanel = () => {
     }
   };
 
+  const deleteAnnouncement = async (id) => {
+    if (!window.confirm("Are you sure you want to delete this announcement?")) return;
+    try {
+      const config = { headers: { Authorization: `Bearer ${user.token}` } };
+      await axios.delete(`${import.meta.env.VITE_API_URL || 'http://localhost:5000'}/api/admin/announcements/${id}`, config);
+      fetchAdminData();
+    } catch (error) {
+      console.error(error);
+      alert(error.response?.data?.message || "Error deleting announcement");
+    }
+  };
+
   const handleOpenModal = (userToEdit = null) => {
     if (userToEdit) {
       setEditingUser(userToEdit);
@@ -111,12 +122,7 @@ const AdminPanel = () => {
   }
 
   return (
-    <div className="flex min-h-screen bg-gray-50 font-sans text-gray-900">
-      <Sidebar />
-      <div className="flex-1 ml-64 flex flex-col h-screen">
-        <TopNavbar />
-        
-        <main className="flex-1 p-8 overflow-y-auto">
+    <Layout>
           <div className="mb-8">
             <h1 className="text-3xl font-bold text-gray-900">Admin Control Panel</h1>
             <p className="text-gray-500 mt-1">Manage users and platform announcements.</p>
@@ -163,11 +169,20 @@ const AdminPanel = () => {
                 {announcements.map(ann => (
                   <div key={ann._id} className="p-4 border border-gray-100 rounded-lg bg-gray-50/50">
                     <div className="flex justify-between items-start mb-2">
-                      <h3 className="font-bold text-gray-900">{ann.title}</h3>
-                      <div className="flex gap-2">
-                        {ann.isPinned && <span className="bg-red-100 text-red-600 text-[10px] px-2 py-0.5 rounded font-bold uppercase tracking-wide">Pinned</span>}
-                        {ann.priority === 'Urgent' && <span className="bg-orange-100 text-orange-600 text-[10px] px-2 py-0.5 rounded font-bold uppercase">Urgent</span>}
+                      <div>
+                        <h3 className="font-bold text-gray-900">{ann.title}</h3>
+                        <div className="flex gap-2">
+                          {ann.isPinned && <span className="bg-red-100 text-red-600 text-[10px] px-2 py-0.5 rounded font-bold uppercase tracking-wide">Pinned</span>}
+                          {ann.priority === 'Urgent' && <span className="bg-orange-100 text-orange-600 text-[10px] px-2 py-0.5 rounded font-bold uppercase">Urgent</span>}
+                        </div>
                       </div>
+                      <button 
+                        onClick={() => deleteAnnouncement(ann._id)}
+                        className="text-red-500 hover:text-red-700 bg-red-50 hover:bg-red-100 p-1.5 rounded-lg transition-colors border border-red-100"
+                        title="Delete Announcement"
+                      >
+                        <Trash2 size={16} />
+                      </button>
                     </div>
                     <p className="text-sm text-gray-600">{ann.description}</p>
                     <p className="text-xs text-gray-400 mt-2">By {ann.createdBy?.name} • {new Date(ann.createdAt).toLocaleDateString()}</p>
@@ -305,9 +320,7 @@ const AdminPanel = () => {
             </div>
           )}
 
-        </main>
-      </div>
-    </div>
+    </Layout>
   );
 };
 

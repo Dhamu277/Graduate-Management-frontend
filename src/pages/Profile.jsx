@@ -1,8 +1,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import axios from 'axios';
 import { useAuth } from '../context/AuthContext';
-import Sidebar from '../components/Sidebar';
-import TopNavbar from '../components/TopNavbar';
+import Layout from '../components/Layout';
 import { Mail, Phone, MapPin, Briefcase, Building, Link as LinkIcon, Edit2, Camera, MessageSquare } from 'lucide-react';
 import ConnectionCount from '../components/ConnectionCount';
 import ConnectionRequestButton from '../components/ConnectionRequestButton';
@@ -153,20 +152,13 @@ const Profile = () => {
   };
 
   if (loading) return (
-    <div className="flex bg-gray-50 h-screen">
-      <Sidebar />
-      <div className="flex-1 ml-64 flex items-center justify-center">Loading profile...</div>
-    </div>
+    <Layout>
+      <div className="flex-1 flex items-center justify-center h-full text-gray-500">Loading profile...</div>
+    </Layout>
   );
 
   return (
-    <div className="flex min-h-screen bg-gray-50 font-sans text-gray-900">
-      <Sidebar />
-      
-      <div className="flex-1 ml-64 flex flex-col h-screen">
-        <TopNavbar />
-        
-        <main className="flex-1 p-8 overflow-y-auto">
+    <Layout>
           {/* Cover & Profile Header */}
           <div className="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden mb-8 relative">
             <div className="h-48 bg-gradient-to-r from-blue-500 to-indigo-600"></div>
@@ -357,9 +349,7 @@ const Profile = () => {
             </div>
 
           </div>
-        </main>
-      </div>
-    </div>
+    </Layout>
   );
 };
 

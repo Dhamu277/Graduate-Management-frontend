@@ -1,8 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import axios from 'axios';
 import { useAuth } from '../context/AuthContext';
-import Sidebar from '../components/Sidebar';
-import TopNavbar from '../components/TopNavbar';
+import Layout from '../components/Layout';
 import { Image, Paperclip, Send, Heart, MessageCircle } from 'lucide-react';
 
 const Community = () => {
@@ -51,12 +50,8 @@ const Community = () => {
   };
 
   return (
-    <div className="flex min-h-screen bg-gray-50 font-sans text-gray-900">
-      <Sidebar />
-      <div className="flex-1 ml-64 flex flex-col h-screen">
-        <TopNavbar />
-        
-        <main className="flex-1 p-8 overflow-y-auto w-full max-w-4xl mx-auto">
+    <Layout>
+      <div className="w-full max-w-4xl mx-auto">
           <div className="mb-8">
             <h1 className="text-3xl font-bold text-gray-900">Community Feed</h1>
             <p className="text-gray-500 mt-1">Share updates, achievements, and discussions with your network.</p>
@@ -128,9 +123,8 @@ const Community = () => {
               )}
             </div>
           )}
-        </main>
       </div>
-    </div>
+    </Layout>
   );
 };
 

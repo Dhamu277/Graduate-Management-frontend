@@ -1,8 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import axios from 'axios';
 import { useAuth } from '../context/AuthContext';
-import Sidebar from '../components/Sidebar';
-import TopNavbar from '../components/TopNavbar';
+import Layout from '../components/Layout';
 import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer } from 'recharts';
 import { Users, Briefcase, GraduationCap, Calendar, TrendingUp } from 'lucide-react';
 
@@ -27,10 +26,9 @@ const Dashboard = () => {
   }, []);
 
   if (loading) return (
-    <div className="flex h-screen bg-gray-50">
-      <Sidebar />
-      <div className="flex-1 ml-64 flex items-center justify-center text-gray-500">Loading dashboard data...</div>
-    </div>
+    <Layout>
+      <div className="flex-1 flex items-center justify-center text-gray-500 h-full">Loading dashboard data...</div>
+    </Layout>
   );
 
   const stats = data?.stats || {};
@@ -38,27 +36,21 @@ const Dashboard = () => {
   const chartData = data?.chartData || []; // Now populated dynamically from backend
 
   return (
-    <div className="flex min-h-screen bg-gray-50 font-sans text-gray-900">
-      <Sidebar />
-      
-      <div className="flex-1 ml-64 flex flex-col h-screen">
-        <TopNavbar />
-        
-        <main className="flex-1 p-8 overflow-y-auto">
-          <div className="mb-8">
-            <h1 className="text-2xl font-bold text-gray-800">Welcome back, {user?.name}!</h1>
-            <p className="text-gray-500 mt-1">Here is what's happening in your alumni network today.</p>
-          </div>
+    <Layout>
+      <div className="mb-6 md:mb-8">
+        <h1 className="text-xl md:text-2xl font-bold text-gray-800">Welcome back, {user?.name}!</h1>
+        <p className="text-sm md:text-base text-gray-500 mt-1">Here is what's happening in your alumni network today.</p>
+      </div>
 
-          {/* Stats Grid */}
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+      {/* Stats Grid */}
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 md:gap-6 mb-6 md:mb-8">
             <StatCard icon={<Users className="text-blue-500" />} label="Total Alumni" value={stats.totalAlumni || 0} trend={trends.userTrend} />
             <StatCard icon={<TrendingUp className="text-emerald-500" />} label="Active Users" value={stats.activeUsers || 0} trend={trends.activeUserTrend} />
             <StatCard icon={<Briefcase className="text-purple-500" />} label="Job Posts" value={stats.totalJobPosts || 0} trend={trends.jobTrend} />
             <StatCard icon={<Calendar className="text-orange-500" />} label="Upcoming Events" value={stats.totalEvents || 0} trend={trends.eventTrend} />
           </div>
 
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
+      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 md:gap-8">
             {/* Chart Area */}
             <div className="lg:col-span-2 bg-white p-6 rounded-xl border border-gray-100 shadow-sm">
               <h3 className="text-lg font-bold text-gray-800 mb-6 font-display">Engagement Overview</h3>
@@ -99,9 +91,7 @@ const Dashboard = () => {
             </div>
           </div>
           
-        </main>
-      </div>
-    </div>
+    </Layout>
   );
 };
 
